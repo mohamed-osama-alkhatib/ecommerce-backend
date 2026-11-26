@@ -12,6 +12,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CompaniesModule } from './modules/companies/companies.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { SubcategoriesModule } from './modules/subcategories/subcategories.module';
+import { CouponModule } from './modules/coupon/coupon.module';
+import { SuppliersModule } from './modules/suppliers/suppliers.module';
 // seeds
 import { CitySeed } from './common/seeds/city.seed';
 import { DistrictSeed } from './common/seeds/district.seed';
@@ -23,8 +25,8 @@ import { Category } from './common/entities/category.entity';
 import { Subcategory } from './common/entities/subcategory.entity';
 import { Company } from './common/entities/company.entity';
 import { Representative } from './common/entities/representative.entity';
-import { CouponModule } from './modules/coupon/coupon.module';
 import { Coupon } from './common/entities/coupon.entity';
+import { Supplier } from './common/entities/supplier.entity';
 
 @Module({
   imports: [
@@ -48,6 +50,7 @@ import { Coupon } from './common/entities/coupon.entity';
         Company,
         Representative,
         Coupon,
+        Supplier,
       ],
       synchronize: true,
       logging: false,
@@ -61,11 +64,12 @@ import { Coupon } from './common/entities/coupon.entity';
       Company,
       Representative,
       Coupon,
+      Supplier,
     ]),
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: '600s' },
+      signOptions: { expiresIn: '432000s' },
     }),
     MailerModule.forRoot({
       transport: {
@@ -82,6 +86,7 @@ import { Coupon } from './common/entities/coupon.entity';
     CategoriesModule,
     SubcategoriesModule,
     CouponModule,
+    SuppliersModule,
   ],
   providers: [CitySeed, DistrictSeed],
 })
